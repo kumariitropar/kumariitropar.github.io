@@ -16,7 +16,7 @@ function draw(){
  c.width=c.height=s*r;g.scale(r,r);g.strokeStyle=css.getPropertyValue('--line');
  for(let k=1;k<=3;k++){g.beginPath();g.arc(m,m,R*k/3,0,7);g.stroke()}
  g.beginPath();db.forEach((v,i)=>{const q=R*Math.max(0,1+v/30),t=i*Math.PI/180;g.lineTo(m+q*Math.cos(t),m-q*Math.sin(t))});
- g.closePath();g.strokeStyle=css.getPropertyValue('--cu');g.lineWidth=2;g.stroke();
+ g.closePath();g.strokeStyle='#1e9e58';g.lineWidth=2;g.stroke();
 }
 $('n').oninput=$('a').oninput=onresize=draw;matchMedia('(prefers-color-scheme: dark)').onchange=draw;draw();
 </script></body></html>
