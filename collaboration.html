@@ -13,7 +13,7 @@ form label input,form label textarea{display:block;width:100%;max-width:40rem;ma
 <label>Institution or organisation<input name="institution"></label>
 <label>Message<textarea name="message" rows="6" required></textarea></label>
 <label>Attach a file (up to 10 MB)<input type="file" name="attachment" id="f" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip"></label>
-<p>Your message and file are delivered by email through FormSubmit, a third-party service. Please do not send confidential material.</p>
+<p>Your message and file are delivered by email through FormSubmit.</p>
 <button>Send message</button></form>
 <script>document.getElementById('f').onchange=e=>e.target.setCustomValidity(e.target.files[0]?.size>10e6?'Please choose a file smaller than 10 MB.':'')</script></main>
 <footer>© 2026 Dr. Satish Kumar, IIT Ropar.</footer></body></html>
