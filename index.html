@@ -12,9 +12,13 @@ function draw(){
   db.push(20*Math.log10(Math.hypot(re,im)/N+1e-9))}
  const peaks=db.filter((v,i)=>i!==A&&v>=db[(i+359)%360]&&v>db[(i+1)%360]);
  $('s').textContent=Math.max(...peaks).toFixed(1)+' dB';
- const s=c.clientWidth,r=devicePixelRatio||1,g=c.getContext('2d'),css=getComputedStyle(document.body),m=s/2,R=m-4;
+ const s=c.clientWidth,r=devicePixelRatio||1,g=c.getContext('2d'),css=getComputedStyle(document.body),m=s/2,R=m-38;
  c.width=c.height=s*r;g.scale(r,r);g.strokeStyle=css.getPropertyValue('--line');
  for(let k=1;k<=3;k++){g.beginPath();g.arc(m,m,R*k/3,0,7);g.stroke()}
+ g.strokeStyle=g.fillStyle=css.getPropertyValue('--ink');g.lineWidth=1;g.font='11px sans-serif';g.textAlign='center';g.textBaseline='middle';
+ for(let d=0;d<360;d++){const t=d*Math.PI/180,x=Math.cos(t),y=-Math.sin(t),l=d%30===0?10:d%10===0?7:3;
+  g.beginPath();g.moveTo(m+R*x,m+R*y);g.lineTo(m+(R+l)*x,m+(R+l)*y);g.stroke();
+  if(d%30===0)g.fillText(d+'°',m+(R+24)*x,m+(R+24)*y)}
  g.beginPath();db.forEach((v,i)=>{const q=R*Math.max(0,1+v/30),t=i*Math.PI/180;g.lineTo(m+q*Math.cos(t),m-q*Math.sin(t))});
  g.closePath();g.strokeStyle='#1e9e58';g.lineWidth=2;g.stroke();
 }
